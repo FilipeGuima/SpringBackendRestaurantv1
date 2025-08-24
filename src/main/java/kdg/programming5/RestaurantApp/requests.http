@@ -1,0 +1,65 @@
+### Get all orders for a customer - OK
+GET http://localhost:8080/api/customers/1/orders
+Accept: application/json
+
+### Get all orders for a customer - Not Found (customer does not exist)
+GET http://localhost:8080/api/customers/999/orders
+Accept: application/json
+
+### Get order details for a specific order - OK
+GET http://localhost:8080/api/orders/1
+Accept: application/json
+
+### Delete an order - OK (No Content)
+DELETE http://localhost:8080/api/orders/4
+
+### Delete an order - Not Found
+DELETE http://localhost:8080/api/orders/999
+
+### Get orders – Bad Request (400: path variable type mismatch)
+GET http://localhost:8080/api/customers/abc/orders
+Accept: application/json
+
+### Get orders – Not Acceptable (406: unsupported Accept)
+GET http://localhost:8080/api/customers/1/orders
+Accept: text/csv
+
+### Create a new customer - OK (201 Created)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "Filipe",
+  "lastName": "Guimaraes",
+  "email": "filipe.guimaraes@student.kdg.be"
+}
+
+### Create a new customer - Bad Request (400: Validation failed)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "F",
+  "lastName": "",
+  "email": "invalid-email"
+}
+
+### Update a customer - OK (200)
+PATCH http://localhost:8080/api/customers/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "Johnathan"
+}
+
+### Update a customer - Not Found (404)
+PATCH http://localhost:8080/api/customers/999
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "NonExistent"
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragment/layout :: layout(title=~{::title}, content=~{::section}, pageScripts=~{::scripts})}">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="#{order_details.title}">Order Details</title>
+</head>
+<body>
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 th:text="#{order.card.title.prefix} + ${order.id}">Order #ID</h1>
+    <a th:href="@{/orders}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left-circle me-1"></i> <span th:text="#{order_details.back_button}">Back to All Orders</span>
+    </a>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-7">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header">
+          <h2 th:text="#{order_details.order_info}">Order Information</h2>
+        </div>
+        <div class="card-body">
+          <p><strong th:text="#{order_details.order_id}">Order ID:</strong> <span th:text="${order.id}"></span></p>
+          <p><strong th:text="#{order_details.date_placed}">Date Placed:</strong> <span th:text="${#temporals.format(order.date, 'dd MMMM yyyy')}"></span></p>
+          <p><strong th:text="#{order_details.status}">Status:</strong>
+            <span class="badge rounded-pill fs-6"
+                  th:text="#{'enum.OrderStatus.' + ${order.status}}"
+                  th:classappend="${order.status.name() == 'PENDING' ? 'text-bg-warning' :
+                                               order.status.name() == 'PREPARING' ? 'text-bg-info' :
+                                               order.status.name() == 'DELIVERED' ? 'text-bg-success' : 'text-bg-secondary'}">
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <h2 th:text="#{order_details.customer_info}">Customer Information</h2>
+        </div>
+        <div class="card-body">
+          <p><strong th:text="#{order_details.customer_name}">Name:</strong> <span th:text="${order.customer.firstName + ' ' + order.customer.lastName}"></span></p>
+          <p><strong th:text="#{order_details.customer_email}">Email:</strong> <span th:text="${order.customer.email}"></span></p>
+          <p><strong th:text="#{order_details.customer_since}">Customer Since:</strong> <span th:text="${#temporals.format(order.customer.creationDate, 'dd MMMM yyyy')}"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <h2 th:text="#{order_details.items_ordered}">Items Ordered</h2>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between align-items-center"
+              th:each="item : ${order.items}">
+            <a th:value="@{/menu/item/{id}(id=${item.id})}" class="text-decoration-none">
+              <span th:text="#{'menu.item.' + ${item.menuItem.name}}">Item Name</span>
+            </a>
+            <span class="badge bg-primary rounded-pill" th:text="${'€' + #numbers.formatDecimal(item.menuItem.price, 1, 2)}">€0.00</span>
+          </li>
+        </ul>
+        <div class="card-footer">
+          <div class="d-flex justify-content-between align-items-center fw-bold fs-5">
+            <span th:text="#{order_details.total_price}">Total Price</span>
+            <span th:text="${'€' + #numbers.formatDecimal(totalPrice, 1, 2)}"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<th:block th:fragment="scripts"></th:block>
+
+</body>
+</html>

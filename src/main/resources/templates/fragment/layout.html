@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(title, content, pageScripts)">
+<head>
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <meta name="_csrf_parameter_name" th:content="${_csrf.parameterName}"/>
+
+
+    <!--    <meta charset="UTF-8" />-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1" />-->
+
+<!--    <title th:replace="~{${title}}">Restaurant App</title>-->
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" />
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="container mt-4">
+    <div sec:authorize="isAuthenticated()"
+         th:replace="~{fragment/navbar :: navbar}"></div>
+
+    <main>
+        <div th:replace="${content}"></div>
+    </main>
+</div>
+
+<div th:replace="~{fragment/footer :: footer}"></div>
+
+<th:block th:replace="${pageScripts}"></th:block>
+
+<script th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>
